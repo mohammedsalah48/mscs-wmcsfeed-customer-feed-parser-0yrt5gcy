@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Values version="2.0">
+  <record name="svc_sig" javaclass="com.wm.util.Values">
+    <value name="svc_name">parseCustomerFeed</value>
+    <value name="svc_ns">wmcs.feed.customer</value>
+    <value name="svc_type">flow</value>
+    <value name="svc_comment">Parse a pipe-delimited customer feed into JSON</value>
+    <record name="svc_in" javaclass="com.wm.util.Values">
+      <record name="feedContent" javaclass="com.wm.util.Values">
+        <value name="field_type">java.lang.String</value>
+        <value name="field_comment">Raw pipe-delimited rows: id|name|email|balance|status</value>
+      </record>
+    </record>
+    <record name="svc_out" javaclass="com.wm.util.Values">
+      <record name="customerJson" javaclass="com.wm.util.Values">
+        <value name="field_type">java.lang.String</value>
+        <value name="field_comment">JSON with accepted, rejected and counts</value>
+      </record>
+      <record name="acceptedCount" javaclass="com.wm.util.Values">
+        <value name="field_type">java.lang.String</value>
+      </record>
+      <record name="rejectedCount" javaclass="com.wm.util.Values">
+        <value name="field_type">java.lang.String</value>
+      </record>
+    </record>
+  </record>
+</Values>
