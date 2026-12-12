@@ -1,0 +1,6 @@
+1001|Ahmed Mahmoud|ahmed@example.com|1500.50|ACTIVE
+1002|Mona Abdallah|mona@example.com|-250.00|SUSPENDED
+1003|Sara Ali|sara.example.com|900|ACTIVE
+1004||empty@example.com|10|ACTIVE
+1005|Omar Hassan|omar@example.com|not-a-number|ACTIVE
+1006|Nour Adel|nour@example.com|75.25|CLOSED
