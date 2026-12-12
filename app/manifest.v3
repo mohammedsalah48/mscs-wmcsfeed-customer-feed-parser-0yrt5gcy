@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Values version="2.0">
+  <record name="Manifest" javaclass="com.wm.util.Values">
+    <value name="version">3</value>
+    <record name="PackageInfo" javaclass="com.wm.util.Values">
+      <value name="enabled">yes</value>
+      <value name="name">WMCSFeed</value>
+      <value name="version">1.0.0</value>
+      <value name="loadOrder">-1</value>
+      <value name="createdBy">Hazem (MSCS)</value>
+      <value name="description">Customer feed parser: pipe-delimited rows in, validated JSON out.</value>
+    </record>
+    <record name="SystemInfo" javaclass="com.wm.util.Values">
+      <value name="startupServices"/>
+      <value name="replicationServices"/>
+    </record>
+    <array name="Requires" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="name">WmPublic</value>
+        <value name="version">8.0</value>
+      </record>
+    </array>
+    <array name="Depends" type="record" depth="1">
+      <record javaclass="com.wm.util.Values">
+        <value name="name">WmPublic</value>
+        <value name="version">8.0</value>
+      </record>
+    </array>
+  </record>
+</Values>
