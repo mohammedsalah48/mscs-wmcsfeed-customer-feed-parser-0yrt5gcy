@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FLOW VERSION="1.0" CLEANUP="true" TIMEOUT="" COMMENT="Parse a pipe-delimited customer feed into JSON">
+  <COMMENT></COMMENT>
+  <RECORD name="variables">
+    <RECORD name="feedContent"/>
+    <RECORD name="customerJson"/>
+    <RECORD name="acceptedCount"/>
+    <RECORD name="rejectedCount"/>
+    <RECORD name="parseError"/>
+  </RECORD>
+  <SEQUENCE name="main">
+    <COMMENT>Guard: the flow refuses to run without input rather than writing an empty document.</COMMENT>
+    <BRANCH name="hasInput" EXPRESSION="$feedContent != null and $feedContent != ''" LABEL="input present">
+      <SEQUENCE name="present">
+        <INVOKE name="parseFeed" SERVICE="wmcs.feed.customer.services.ParseCustomerFeedService:parseCustomerFeed" VALIDATE-IN="true" VALIDATE-OUT="true">
+          <MAP name="mapInput" MODE="IN">
+            <MAPINVOKE-IN name="feedContent" FROM="$feedContent"/>
+          </MAP>
+          <MAP name="mapOutput" MODE="OUT">
+            <MAPINVOKE-OUT name="customerJson" TO="$customerJson"/>
+            <MAPINVOKE-OUT name="acceptedCount" TO="$acceptedCount"/>
+            <MAPINVOKE-OUT name="rejectedCount" TO="$rejectedCount"/>
+            <MAPINVOKE-OUT name="parseError" TO="$parseError"/>
+          </MAP>
+        </INVOKE>
+        <BRANCH name="parsed" EXPRESSION="$parseError == null" LABEL="no parse error">
+          <SEQUENCE name="ok">
+            <COMMENT>Output: customerJson carries the accepted and rejected rows with counts.</COMMENT>
+          </SEQUENCE>
+          <SEQUENCE name="failed">
+            <INVOKE name="raise" SERVICE="pub.flow:throwExceptionForMessage">
+              <MAP name="mapInput">
+                <MAPINVOKE-IN name="message" FROM="$parseError"/>
+              </MAP>
+            </INVOKE>
+          </SEQUENCE>
+        </BRANCH>
+      </SEQUENCE>
+      <SEQUENCE name="absent">
+        <INVOKE name="raiseMissingInput" SERVICE="pub.flow:throwExceptionForMessage">
+          <MAP name="mapInput">
+            <MAPINVOKE-IN name="message" FROM="feedContent is required"/>
+          </MAP>
+        </INVOKE>
+      </SEQUENCE>
+    </BRANCH>
+  </SEQUENCE>
+</FLOW>
