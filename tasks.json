@@ -1,0 +1,14 @@
+[
+  {
+    "id": "TSK-4JMSR0EP1CAQKC52",
+    "title": "package WMCSFeed لتحويل feed العملاء إلى JSON",
+    "owner": "Hazem",
+    "manager": "Alex",
+    "department": "IBM Integration",
+    "status": "COMPLETED",
+    "deadline": null,
+    "acceptance_criteria": "الملفات موجودة، الـ XML سليم، وكود Java بيطلع نفس expected.json على الـ fixture",
+    "deliverable": null,
+    "result": "ملفات: manifest.v3 · README.md · test/customers.txt · test/expected.json · code/source/wmcs/feed/customer/FeedParser.java · code/source/wmcs/feed/customer/ParseCustomerFeedService.java · ns/wmcs/feed/customer/parseCustomerFeed/node.ndf · ns/wmcs/feed/customer/parseCustomerFeed/flow.xml (15306 بايت) — عدّت الفحص"
+  }
+]
